@@ -1019,7 +1019,7 @@ function PrinciplesPage({
               <img
                 alt="Sankey diagram showing relationships between HCAI design guidelines, principles, and goals"
                 className="sankey-image"
-                src="/assets/804a0.png"
+                src="public/assets/804a0.png"
               />
             </div>
           </details>
