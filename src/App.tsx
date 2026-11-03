@@ -111,8 +111,8 @@ const guidelineContent: Record<GuidelineKey, GuidelineContent> = {
       "Practical patterns for designing context-aware AI that makes its inputs, reasoning, and limitations clear. AI systems learn from their environments. Sometimes, they keep track of whether or not an output was useful and adapt accordingly.",
       "Clarify how input influences results. Don’t forget to communicate changes in accuracy as conditions change [5].",
     ],
-    doImage: "/assets/ad8ba.png",
-    avoidImage: "/assets/9b335.png",
+    doImage: "./assets/ad8ba.png",
+    avoidImage: "./assets/9b335.png",
     doItems: [
       "“How this panel adapts” says what it uses and how behavior will change over time. It has Manage and Turn off actions. It appears before the system adapts.",
       "Add sources so users can see what the AI is reading and change it.",
@@ -141,8 +141,8 @@ const guidelineContent: Record<GuidelineKey, GuidelineContent> = {
       "AI outputs can be uncertain, can differ from one attempt to the next, and can be wrong. Usability should put clarity, trust, and user control first [3]. Marking AI-generated content with a subtle but distinct cue helps people recognize it right away [3][5].",
       "People should also be able to undo actions, leave a state they did not want, and stay in charge throughout. The design should always let them override the AI [5].",
     ],
-    doImage: "/assets/e4642.png",
-    avoidImage: "/assets/c357f.png",
+    doImage: "./assets/e4642.png",
+    avoidImage: "./assets/c357f.png",
     doItems: [
       "“Ask AI” sits in the header, next to search, in the same place on every page.",
       "The panel opens as a dropdown anchored to the button.",
@@ -173,8 +173,8 @@ const guidelineContent: Record<GuidelineKey, GuidelineContent> = {
       "Make feedback entry points highly visible and inviting. Use appreciative language that explains how providing input benefits the user.",
       "Offer flexible engagement options and provide clear system status signals confirming submission and explaining how the data will be used.",
     ],
-    doImage: "/assets/84f61.png",
-    avoidImage: "/assets/b1dea.png",
+    doImage: "./assets/84f61.png",
+    avoidImage: "./assets/b1dea.png",
     doItems: [
       "Floating panel directly next to the AI feature, easily dismissible.",
       "Clearly states how the user benefits from helping.",
@@ -973,7 +973,7 @@ function PrinciplesPage({
                   <h2>{principle.title}</h2>
                   {index === 0 && (
                     <span className="circle-arrow">
-                      <img alt="" src="/assets/ff16e.svg" />
+                      <img alt="" src="./assets/ff16e.svg" />
                     </span>
                   )}
                 </div>
@@ -989,7 +989,7 @@ function PrinciplesPage({
         </div>
 
         <div className="section-divider">
-          <img alt="" src="/assets/82d85.svg" />
+          <img alt="" src="./assets/82d85.svg" />
         </div>
         <section className="sankey-section">
           <details className="overview-accordion" defaultOpen>
@@ -1019,13 +1019,13 @@ function PrinciplesPage({
               <img
                 alt="Sankey diagram showing relationships between HCAI design guidelines, principles, and goals"
                 className="sankey-image"
-                src="public/assets/804a0.png"
+                src="./assets/804a0.png"
               />
             </div>
           </details>
         </section>
         <div className="section-divider">
-          <img alt="" src="/assets/82d85.svg" />
+          <img alt="" src="./assets/82d85.svg" />
         </div>
         <section className="references overview-references">
           <details className="overview-accordion">
@@ -1177,7 +1177,7 @@ function GuidelinePage({
 function Divider() {
   return (
     <div className="section-divider">
-      <img alt="" src="/assets/414ea.svg" />
+      <img alt="" src="./assets/414ea.svg" />
     </div>
   )
 }
@@ -1275,7 +1275,7 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
                   ? `${selectedTypes.length} selected`
                   : "Any"}
               </small>
-              <img alt="" src="/assets/d41e2.svg" />
+              <img alt="" src="./assets/d41e2.svg" />
             </summary>
             <div className="filter-chips filter-detail-options">
               {aiTypes.map((type) => (
@@ -1301,7 +1301,7 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
                   ? `${selectedCapabilities.length} selected`
                   : "Any"}
               </small>
-              <img alt="" src="/assets/d41e2.svg" />
+              <img alt="" src="./assets/d41e2.svg" />
             </summary>
             <div className="filter-chips filter-detail-options">
               {aiCapabilities.map((capability) => (
@@ -1365,7 +1365,7 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
                   <div className="product-title-row">
                     <h3>{product}</h3>
                     <span className="circle-arrow">
-                      <img alt="" src="/assets/01b37.svg" />
+                      <img alt="" src="./assets/01b37.svg" />
                     </span>
                   </div>
                   <p>{description}</p>
@@ -1396,8 +1396,8 @@ function DashboardPage({
       key: "context" as GuidelineKey,
       content: {
         ...guidelineContent.context,
-        doImage: "/assets/bd38a.png",
-        avoidImage: "/assets/06498.png",
+        doImage: "./assets/bd38a.png",
+        avoidImage: "./assets/06498.png",
         doItems: [
           "AI label and confidence badge sit next to the title.",
           "An info icon opens a tooltip saying what the forecast is based on.",
@@ -1409,8 +1409,8 @@ function DashboardPage({
       key: "usability" as GuidelineKey,
       content: {
         ...guidelineContent.usability,
-        doImage: "/assets/85016.png",
-        avoidImage: "/assets/a4ba4.png",
+        doImage: "./assets/85016.png",
+        avoidImage: "./assets/a4ba4.png",
         doItems: [
           "A labelled “Ask AI” button sits in the widget header, in a consistent place.",
           "Suggested questions use everyday language.",
@@ -1488,7 +1488,7 @@ function DashboardPage({
                   <h2>{content.title}</h2>
                   <button onClick={() => openGuideline(key)} type="button">
                     {content.label}
-                    <img alt="" src="/assets/94180.svg" />
+                    <img alt="" src="./assets/94180.svg" />
                   </button>
                 </div>
                 <DoAvoid compact content={content} />
