@@ -124,10 +124,10 @@ const guidelineContent: Record<GuidelineKey, GuidelineContent> = {
       "A dense list of nine sensor rows is shown with no context.",
     ],
     references: [
-      "Dey, A. K. (2001). Understanding and using context. Personal and Ubiquitous Computing, 5(1), 4–7.",
-      "Göbels, V. P., et al. (2026). Aligning AI with human values: Design principles for human-centered AI.",
-      "International Organization for Standardization. (2020). Ergonomics of human-system interaction — Part 110.",
-      "Kore, A. (2022). Designing human-centric AI experiences.",
+      "[1] Dey, A. K. (2001). Understanding and using context. Personal and Ubiquitous Computing, 5(1), 4–7.",
+      "[2] Göbels, V. P., et al. (2026). Aligning AI with human values: Design principles for human-centered AI.",
+      "[3] International Organization for Standardization. (2020). Ergonomics of human-system interaction — Part 110.",
+      "[4] Kore, A. (2022). Designing human-centric AI experiences.",
     ],
   },
   usability: {
@@ -302,24 +302,34 @@ function Crumbs({
   navigate: (page: Page) => void
 }) {
   const items =
-    page === "principles"
-      ? [["Principles", "principles"]]
-      : page === "guideline"
+    page === "hcai"
+      ? [["HCAI", "hcai"]]
+      : page === "principles"
         ? [
+            ["HCAI", "hcai"],
             ["Principles", "principles"],
-            ["User Experience", "guideline"],
           ]
-        : page === "library"
-          ? [["Design Library", "library"]]
-          : [
-              ["Design Library", "library"],
-              ["Dashboard", "dashboard"],
+        : page === "guideline"
+          ? [
+              ["HCAI", "hcai"],
+              ["Principles", "principles"],
+              ["User Experience", "guideline"],
             ]
+          : page === "library"
+            ? [
+                ["HCAI", "hcai"],
+                ["Design Library", "library"],
+              ]
+            : [
+                ["HCAI", "hcai"],
+                ["Design Library", "library"],
+                ["Dashboard", "dashboard"],
+              ]
 
   return (
     <nav aria-label="Breadcrumb" className="breadcrumbs">
-      <button onClick={() => navigate("hcai")} type="button">
-        HCAI
+      <button onClick={() => navigate("gateway")} type="button">
+        Guidelines
       </button>
       {items.map(([label, destination], index) => (
         <span className="breadcrumb-part" key={label}>
@@ -538,14 +548,7 @@ function HcaiHome({ navigate }: { navigate: (page: Page) => void }) {
   return (
     <main className="min-h-screen bg-[#f7faff] text-[#09233f]">
       <nav className="mx-auto flex max-w-[1480px] items-center justify-start px-5 py-6 sm:px-8 lg:px-12">
-        <button
-          className="hub-return-button"
-          onClick={() => navigate("gateway")}
-          type="button"
-        >
-          <span aria-hidden="true">←</span>
-          All guidebooks
-        </button>
+        <Crumbs navigate={navigate} page="hcai" />
       </nav>
 
       <header className="mx-auto max-w-[1480px] px-5 pt-14 pb-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-28 lg:pb-24">
@@ -921,6 +924,53 @@ function PrinciplesPage({
   navigate: (page: Page) => void
   openGuideline: (key: GuidelineKey) => void
 }) {
+  const [selectedGoals, setSelectedGoals] = useState<string[]>([])
+  const [selectedGuidelines, setSelectedGuidelines] = useState<string[]>([])
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const goals = [...new Set(principles.flatMap((principle) => principle.goals))]
+  const hasFilters = selectedGoals.length > 0 || selectedGuidelines.length > 0
+  const visiblePrinciples = principles.filter(
+    (principle) =>
+      (selectedGoals.length === 0 ||
+        selectedGoals.some((goal) => principle.goals.includes(goal))) &&
+      (selectedGuidelines.length === 0 ||
+        selectedGuidelines.some((guideline) =>
+          principle.patterns.includes(guideline),
+        )),
+  )
+
+  const toggleSelection = (
+    value: string,
+    selected: string[],
+    setSelected: React.Dispatch<React.SetStateAction<string[]>>,
+  ) => {
+    setSelected(
+      selected.includes(value)
+        ? selected.filter((item) => item !== value)
+        : [...selected, value],
+    )
+  }
+
+  const clearFilters = () => {
+    setSelectedGoals([])
+    setSelectedGuidelines([])
+  }
+
+  useEffect(() => {
+    if (!isFilterOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFilterOpen(false)
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown)
+      document.body.style.overflow = ""
+    }
+  }, [isFilterOpen])
+
   return (
     <main className="site-page">
       <header className="principles-header page-shell">
@@ -936,56 +986,187 @@ function PrinciplesPage({
         className="page-shell principles-section"
         aria-label="HCAI principles"
       >
-        <div className="principles-grid">
-          {principles.map((principle, index) => (
-            <article
-              aria-label={
-                index === 0
-                  ? principle.title
-                  : `${principle.title} — currently unavailable`
-              }
-              aria-disabled={index !== 0 || undefined}
-              className={`principle-card ${
-                index === 0
-                  ? "is-interactive"
-                  : "is-disabled grayscale opacity-70"
-              }`}
-              key={principle.title}
-            >
-              {index === 0 && (
+        {isFilterOpen && (
+          <button
+            aria-label="Close Guidelines filters"
+            className="principles-filter-backdrop"
+            onClick={() => setIsFilterOpen(false)}
+            type="button"
+          />
+        )}
+        <div className="principles-layout">
+          <aside
+            aria-label="Filter HCAI guidelines"
+            className={`principles-filter-panel ${
+              isFilterOpen ? "is-open" : ""
+            }`}
+          >
+            <div className="principles-filter-heading">
+              <div>
+                <h2>Filter Guidelines</h2>
+                <span className="principles-filter-count">
+                  {visiblePrinciples.length}{" "}
+                  {visiblePrinciples.length === 1 ? "guideline" : "guidelines"}
+                </span>
+              </div>
+              <div className="principles-filter-header-actions">
+                {hasFilters && (
+                  <button onClick={clearFilters} type="button">
+                    Clear all
+                  </button>
+                )}
                 <button
-                  aria-label="Open User Experience guidelines"
-                  className="card-hit-area"
-                  onClick={() => openGuideline("context")}
+                  className="principles-filter-close"
+                  onClick={() => setIsFilterOpen(false)}
                   type="button"
-                />
-              )}
-              <span className="principle-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="goal-list">
-                {principle.goals.map((goal) => (
-                  <span key={goal}>{goal}</span>
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Goals</legend>
+              <div className="principles-filter-pills">
+                {goals.map((goal) => (
+                  <button
+                    aria-pressed={selectedGoals.includes(goal)}
+                    className={
+                      selectedGoals.includes(goal) ? "is-selected" : ""
+                    }
+                    key={goal}
+                    onClick={() =>
+                      toggleSelection(goal, selectedGoals, setSelectedGoals)
+                    }
+                    type="button"
+                  >
+                    {goal}
+                  </button>
                 ))}
               </div>
-              <div className="principle-copy">
-                <div className="principle-title-row">
-                  <h2>{principle.title}</h2>
-                  {index === 0 && (
-                    <span className="circle-arrow">
-                      <img alt="" src="./assets/ff16e.svg" />
-                    </span>
+            </fieldset>
+            <fieldset>
+              <legend>Guidelines</legend>
+              {principles.map((principle) => (
+                principle.patterns.length > 1 ? (
+                  <details className="principles-filter-accordion" key={principle.title}>
+                    <summary>{principle.title}</summary>
+                    <div className="principles-filter-nested-options">
+                      {principle.patterns.map((guideline) => (
+                        <label
+                          className="principles-filter-option"
+                          key={guideline}
+                        >
+                          <input
+                            checked={selectedGuidelines.includes(guideline)}
+                            onChange={() =>
+                              toggleSelection(
+                                guideline,
+                                selectedGuidelines,
+                                setSelectedGuidelines,
+                              )
+                            }
+                            type="checkbox"
+                          />
+                          <span>{guideline}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </details>
+                ) : (
+                  <label
+                    className="principles-filter-option"
+                    key={principle.title}
+                  >
+                    <input
+                      checked={selectedGuidelines.includes(principle.patterns[0])}
+                      onChange={() =>
+                        toggleSelection(
+                          principle.patterns[0],
+                          selectedGuidelines,
+                          setSelectedGuidelines,
+                        )
+                      }
+                      type="checkbox"
+                    />
+                    <span>{principle.title}</span>
+                  </label>
+                )
+              ))}
+            </fieldset>
+          </aside>
+          <div className="principles-results">
+            <div className="principles-mobile-toolbar">
+              <button
+                className="principles-filter-toggle"
+                onClick={() => setIsFilterOpen(true)}
+                type="button"
+              >
+                Filters{hasFilters ? ` (${selectedGoals.length + selectedGuidelines.length})` : ""}
+              </button>
+              <span>
+                {visiblePrinciples.length}{" "}
+                {visiblePrinciples.length === 1 ? "Guideline" : "Guidelines"}
+              </span>
+            </div>
+            <div className="principles-grid">
+              {visiblePrinciples.map((principle, index) => (
+                <article
+                  aria-label={
+                    principle.title === "User Experience"
+                      ? principle.title
+                      : `${principle.title} — currently unavailable`
+                  }
+                  aria-disabled={
+                    principle.title !== "User Experience" || undefined
+                  }
+                  className={`principle-card ${
+                    principle.title === "User Experience"
+                      ? "is-interactive"
+                      : "is-disabled grayscale opacity-70"
+                  }`}
+                  key={principle.title}
+                >
+                  {principle.title === "User Experience" && (
+                    <button
+                      aria-label="Open User Experience guidelines"
+                      className="card-hit-area"
+                      onClick={() => openGuideline("context")}
+                      type="button"
+                    />
                   )}
-                </div>
-                <p>{principle.description}</p>
-                <div className="pattern-list">
-                  {principle.patterns.map((pattern) => (
-                    <span key={pattern}>{pattern}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+                  <span className="principle-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="goal-list">
+                    {principle.goals.map((goal) => (
+                      <span key={goal}>{goal}</span>
+                    ))}
+                  </div>
+                  <div className="principle-copy">
+                    <div className="principle-title-row">
+                      <h2>{principle.title}</h2>
+                      {principle.title === "User Experience" && (
+                        <span className="circle-arrow">
+                          <img alt="" src="./assets/ff16e.svg" />
+                        </span>
+                      )}
+                    </div>
+                    <p>{principle.description}</p>
+                    <div className="pattern-list">
+                      {principle.patterns.map((pattern) => (
+                        <span key={pattern}>{pattern}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+              {visiblePrinciples.length === 0 && (
+                <p className="principles-empty">
+                  No guidelines match the selected filters.
+                </p>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="section-divider">
@@ -1186,6 +1367,22 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
   const [selectedProducts, setSelectedProducts] = useState<string[]>([])
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
   const [selectedCapabilities, setSelectedCapabilities] = useState<string[]>([])
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isFilterOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFilterOpen(false)
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown)
+      document.body.style.overflow = ""
+    }
+  }, [isFilterOpen])
 
   const toggleFilter = (
     value: string,
@@ -1217,6 +1414,30 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
     selectedTypes.length > 0 ||
     selectedCapabilities.length > 0
 
+  const activeFilters = [
+    ...selectedProducts.map((value) => ({ group: "product", value })),
+    ...selectedTypes.map((value) => ({ group: "type", value })),
+    ...selectedCapabilities.map((value) => ({ group: "capability", value })),
+  ]
+
+  const removeFilter = (group: string, value: string) => {
+    if (group === "product") {
+      setSelectedProducts((current) => current.filter((item) => item !== value))
+    } else if (group === "type") {
+      setSelectedTypes((current) => current.filter((item) => item !== value))
+    } else {
+      setSelectedCapabilities((current) =>
+        current.filter((item) => item !== value),
+      )
+    }
+  }
+
+  const clearFilters = () => {
+    setSelectedProducts([])
+    setSelectedTypes([])
+    setSelectedCapabilities([])
+  }
+
   return (
     <main className="site-page">
       <header className="library-header">
@@ -1230,22 +1451,39 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
         </div>
       </header>
       <div className="page-shell library-layout">
-        <aside className="filter-panel">
+        {isFilterOpen && (
+          <button
+            aria-label="Close filters"
+            className="filter-drawer-backdrop"
+            onClick={() => setIsFilterOpen(false)}
+            type="button"
+          />
+        )}
+        <aside
+          aria-label="Filter products"
+          className={`filter-panel ${isFilterOpen ? "is-open" : ""}`}
+        >
           <div className="filter-panel-heading">
             <h2>Refine results</h2>
-            {hasFilters && (
+            <div className="filter-panel-actions">
+              <button
+                aria-label="Close filters"
+                className="filter-close-button"
+                onClick={() => setIsFilterOpen(false)}
+                type="button"
+              >
+                Close
+              </button>
+              {hasFilters && (
               <button
                 className="clear-filters"
-                onClick={() => {
-                  setSelectedProducts([])
-                  setSelectedTypes([])
-                  setSelectedCapabilities([])
-                }}
+                onClick={clearFilters}
                 type="button"
               >
                 Clear all
               </button>
-            )}
+              )}
+            </div>
           </div>
           <fieldset>
             <legend>AI Product</legend>
@@ -1267,7 +1505,7 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
               ))}
             </div>
           </fieldset>
-          <details>
+          <details open>
             <summary>
               <span>AI Type</span>
               <small>
@@ -1293,7 +1531,7 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
               ))}
             </div>
           </details>
-          <details>
+          <details open>
             <summary>
               <span>AI Capability</span>
               <small>
@@ -1325,6 +1563,14 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
               ))}
             </div>
           </details>
+          <button
+            className="filter-done-button"
+            onClick={() => setIsFilterOpen(false)}
+            type="button"
+          >
+            Show {filteredProducts.length}{" "}
+            {filteredProducts.length === 1 ? "product" : "products"}
+          </button>
         </aside>
         <section className="products-section">
           <div className="products-heading">
@@ -1335,11 +1581,43 @@ function LibraryPage({ navigate }: { navigate: (page: Page) => void }) {
                 pattern guides.
               </p>
             </div>
-            <span>
+            <div className="products-heading-actions">
+              <button
+                className="filter-toggle-button"
+                onClick={() => setIsFilterOpen(true)}
+                type="button"
+              >
+                Filters{hasFilters ? ` (${activeFilters.length})` : ""}
+              </button>
+              <span>
               {filteredProducts.length}{" "}
               {filteredProducts.length === 1 ? "Product" : "Products"}
-            </span>
+              </span>
+            </div>
           </div>
+          {hasFilters && (
+            <div aria-label="Selected filters" className="active-filter-pills">
+              {activeFilters.map(({ group, value }) => (
+                <button
+                  aria-label={`Remove ${value} filter`}
+                  className="active-filter-pill"
+                  key={`${group}-${value}`}
+                  onClick={() => removeFilter(group, value)}
+                  type="button"
+                >
+                  {value}
+                  <span aria-hidden="true">×</span>
+                </button>
+              ))}
+              <button
+                className="active-filter-clear"
+                onClick={clearFilters}
+                type="button"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
           {filteredProducts.length > 0 ? (
             <div className="product-grid">
               {filteredProducts.map(([product, description]) => (
@@ -1471,7 +1749,7 @@ function DashboardPage({
           <div className="dashboard-content">
             <article className="dashboard-principle">
               <h2>User Experience</h2>
-              <div className="dark-pills">
+              <div className="dark-pills mt-2">
                 <span>Context-Awareness</span>
                 <span>Usability</span>
                 <span>Feedback</span>

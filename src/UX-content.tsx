@@ -538,12 +538,12 @@ function Landing({
       <header className="mx-auto max-w-[1480px] px-5 pt-8 pb-11 sm:px-8 sm:pt-12 lg:px-12 lg:pt-16 lg:pb-16">
         <nav aria-label="Breadcrumb" className="breadcrumbs">
           <button onClick={onBack} type="button">
-            Guidebooks
+            Guidelines
           </button>
           <span className="breadcrumb-part">
             <span aria-hidden="true">›</span>
             <button aria-current="page" type="button">
-              UX Guidelines
+              UX
             </button>
           </span>
         </nav>
@@ -635,17 +635,17 @@ function TopicPage({
 }) {
   const siblings = topicsIn(topic.group)
   return (
-    <main className="min-h-screen bg-[#f7faff] text-[#09233f]">
+    <main className="ux-topic-page min-h-screen bg-[#f7faff] text-[#09233f]">
       <header className="border-b border-[#d7e7f2] bg-white">
         <div className="mx-auto max-w-[1480px] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
           <nav aria-label="Breadcrumb" className="breadcrumbs">
             <button onClick={onBack} type="button">
-              Guidebooks
+              Guidelines
             </button>
             <span className="breadcrumb-part">
               <span aria-hidden="true">›</span>
               <button onClick={onBackToGroups} type="button">
-                UX Guidelines
+                UX
               </button>
             </span>
             <span className="breadcrumb-part">
@@ -678,7 +678,10 @@ function TopicPage({
       </header>
 
       <div className="mx-auto grid max-w-[1480px] gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:px-12 lg:py-12">
-        <nav aria-label={`${topic.group} topics`} className="filter-panel">
+        <nav
+          aria-label={`${topic.group} topics`}
+          className="filter-panel ux-topic-filter"
+        >
           <h2 className="filter-category-title">{topic.group}</h2>
           <div className="mt-4 grid gap-2">
             {siblings.map((t) => (
@@ -697,6 +700,21 @@ function TopicPage({
         </nav>
 
         <div className="grid content-start gap-12">
+          {(topic.id === "persona" || topic.id === "journey") && (
+            <img
+              alt={
+                topic.id === "persona"
+                  ? "User persona template"
+                  : "User journey map"
+              }
+              className="ux-topic-image"
+              src={
+                topic.id === "persona"
+                  ? "./assets/user_persona.png"
+                  : "./assets/user_journey.png"
+              }
+            />
+          )}
           {topic.sections.map((section, i) => (
             <section key={section.title}>
               <div className="flex items-center gap-4 border-b border-[#cfe1ee] pb-4">
@@ -716,6 +734,18 @@ function TopicPage({
           ))}
         </div>
       </div>
+      <nav aria-label="UX Research Process topics" className="ux-topic-bottom-nav">
+        {siblings.map((item) => (
+          <button
+            className={item.id === topic.id ? "active" : ""}
+            key={item.id}
+            onClick={() => onSwitch(item.id)}
+            type="button"
+          >
+            {item.title}
+          </button>
+        ))}
+      </nav>
     </main>
   )
 }

@@ -20,6 +20,18 @@ body {
   min-height: 100vh;
 }
 
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+.app-shell {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 button,
 a {
   font: inherit;
@@ -873,6 +885,122 @@ a {
   border-left-color: #006cb8;
   color: #006cb8;
   background: #edf6fc;
+}
+
+@media (max-width: 1023px) {
+  .guideline-page-layout {
+    min-width: 0;
+    padding-bottom: 5.5rem;
+  }
+
+  .guideline-page-layout > * {
+    min-width: 0;
+  }
+
+  .guideline-section-rail {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    order: 2;
+    padding: 0.65rem max(1rem, env(safe-area-inset-right))
+      calc(0.65rem + env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+    border-top: 1px solid #cfe1ee;
+    border-left: 0;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 -0.5rem 1.5rem rgb(20 76 116 / 8%);
+  }
+
+  .guideline-section-rail-label,
+  .guideline-page-subsection {
+    display: none;
+  }
+
+  .guideline-section-links {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .guideline-section-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ux-topic-bottom-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0.65rem max(1rem, env(safe-area-inset-right))
+      calc(0.65rem + env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+    border-top: 1px solid #cfe1ee;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 -0.5rem 1.5rem rgb(20 76 116 / 8%);
+    scrollbar-width: none;
+  }
+
+  .ux-topic-bottom-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ux-topic-bottom-nav button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.45rem 0.25rem;
+    color: #557087;
+    background: transparent;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  .ux-topic-bottom-nav button.active {
+    border-bottom-color: #006cb8;
+    color: #006cb8;
+    font-family: "Inter:Bold", Inter, sans-serif;
+    font-weight: 700;
+  }
+
+  .ux-topic-filter {
+    display: none;
+  }
+
+  .ux-topic-page {
+    padding-bottom: 5.5rem;
+  }
+
+  .guideline-page-link {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .guideline-section-links button {
+    border-bottom: 2px solid transparent;
+    border-left: 0;
+    padding: 0.35rem 0 0.55rem;
+    white-space: nowrap;
+  }
+
+  .guideline-section-links button:hover,
+  .guideline-section-links button.is-active {
+    border-bottom-color: #006cb8;
+    border-left-color: transparent;
+    background: transparent;
+  }
+
+  .implementation-card {
+    min-width: 0;
+    overflow: hidden;
+  }
 }
 
 .product-result-section {
