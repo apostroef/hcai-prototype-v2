@@ -263,41 +263,25 @@ button {
   background: #e7f3fc;
 }
 
-.principles-filter-accordion {
+.principles-filter-group {
   margin-top: 12px;
   border-top: 1px solid #e2edf4;
   padding-top: 10px;
 }
 
-.principles-filter-accordion summary {
-  display: flex;
-  min-height: 32px;
-  align-items: center;
-  justify-content: space-between;
+.principles-filter-principle {
+  margin-top: 0;
   color: #082542;
-  font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-
-.principles-filter-accordion summary::-webkit-details-marker {
-  display: none;
-}
-
-.principles-filter-accordion summary::after {
-  color: #006cb8;
-  content: "+";
-  font-size: 18px;
-  font-weight: 400;
-}
-
-.principles-filter-accordion[open] summary::after {
-  content: "−";
 }
 
 .principles-filter-nested-options {
-  padding-left: 12px;
+  padding-left: 26px;
+}
+
+.principles-filter-nested-options .principles-filter-option {
+  margin-top: 10px;
+  font-size: 12px;
 }
 
 .principles-filter-header-actions button,

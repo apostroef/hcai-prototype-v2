@@ -475,7 +475,7 @@ function HcaiHome({ navigate }: { navigate: (page: Page) => void }) {
     {
       number: "01",
       label: "Guidelines",
-      title: "Guidelines for HCAI",
+      title: "Principles & Guidelines",
       description:
         "Explore practical principles for creating reliable, safe, and trustworthy AI experiences and the corresponding design guidelines.",
       items: [
@@ -488,7 +488,7 @@ function HcaiHome({ navigate }: { navigate: (page: Page) => void }) {
     {
       number: "02",
       label: "Design library",
-      title: "HCAI Design Library",
+      title: "Design Pattern Library",
       description:
         "Filter guidelines and discover feature examples across AI types and products.",
       items: [
@@ -925,14 +925,20 @@ function PrinciplesPage({
   openGuideline: (key: GuidelineKey) => void
 }) {
   const [selectedGoals, setSelectedGoals] = useState<string[]>([])
+  const [selectedPrinciples, setSelectedPrinciples] = useState<string[]>([])
   const [selectedGuidelines, setSelectedGuidelines] = useState<string[]>([])
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const goals = [...new Set(principles.flatMap((principle) => principle.goals))]
-  const hasFilters = selectedGoals.length > 0 || selectedGuidelines.length > 0
+  const hasFilters =
+    selectedGoals.length > 0 ||
+    selectedPrinciples.length > 0 ||
+    selectedGuidelines.length > 0
   const visiblePrinciples = principles.filter(
     (principle) =>
       (selectedGoals.length === 0 ||
         selectedGoals.some((goal) => principle.goals.includes(goal))) &&
+      (selectedPrinciples.length === 0 ||
+        selectedPrinciples.includes(principle.title)) &&
       (selectedGuidelines.length === 0 ||
         selectedGuidelines.some((guideline) =>
           principle.patterns.includes(guideline),
@@ -951,8 +957,42 @@ function PrinciplesPage({
     )
   }
 
+  const togglePrinciple = (principle: Principle) => {
+    const isSelected = selectedPrinciples.includes(principle.title)
+    setSelectedPrinciples((current) =>
+      isSelected
+        ? current.filter((item) => item !== principle.title)
+        : [...current, principle.title],
+    )
+    setSelectedGuidelines((current) =>
+      isSelected
+        ? current.filter((item) => !principle.patterns.includes(item))
+        : [...new Set([...current, ...principle.patterns])],
+    )
+  }
+
+  const toggleGuideline = (principle: Principle, guideline: string) => {
+    setSelectedGuidelines((current) => {
+      const next = current.includes(guideline)
+        ? current.filter((item) => item !== guideline)
+        : [...current, guideline]
+      const allSelected = principle.patterns.every((item) => next.includes(item))
+      setSelectedPrinciples((principlesSelected) => {
+        if (allSelected && !principlesSelected.includes(principle.title)) {
+          return [...principlesSelected, principle.title]
+        }
+        if (!allSelected) {
+          return principlesSelected.filter((item) => item !== principle.title)
+        }
+        return principlesSelected
+      })
+      return next
+    })
+  }
+
   const clearFilters = () => {
     setSelectedGoals([])
+    setSelectedPrinciples([])
     setSelectedGuidelines([])
   }
 
@@ -1047,9 +1087,16 @@ function PrinciplesPage({
             <fieldset>
               <legend>Guidelines</legend>
               {principles.map((principle) => (
-                principle.patterns.length > 1 ? (
-                  <details className="principles-filter-accordion" key={principle.title}>
-                    <summary>{principle.title}</summary>
+                <div className="principles-filter-group" key={principle.title}>
+                  <label className="principles-filter-option principles-filter-principle">
+                    <input
+                      checked={selectedPrinciples.includes(principle.title)}
+                      onChange={() => togglePrinciple(principle)}
+                      type="checkbox"
+                    />
+                    <span>{principle.title}</span>
+                  </label>
+                  {principle.patterns.length > 1 && (
                     <div className="principles-filter-nested-options">
                       {principle.patterns.map((guideline) => (
                         <label
@@ -1059,11 +1106,7 @@ function PrinciplesPage({
                           <input
                             checked={selectedGuidelines.includes(guideline)}
                             onChange={() =>
-                              toggleSelection(
-                                guideline,
-                                selectedGuidelines,
-                                setSelectedGuidelines,
-                              )
+                              toggleGuideline(principle, guideline)
                             }
                             type="checkbox"
                           />
@@ -1071,26 +1114,8 @@ function PrinciplesPage({
                         </label>
                       ))}
                     </div>
-                  </details>
-                ) : (
-                  <label
-                    className="principles-filter-option"
-                    key={principle.title}
-                  >
-                    <input
-                      checked={selectedGuidelines.includes(principle.patterns[0])}
-                      onChange={() =>
-                        toggleSelection(
-                          principle.patterns[0],
-                          selectedGuidelines,
-                          setSelectedGuidelines,
-                        )
-                      }
-                      type="checkbox"
-                    />
-                    <span>{principle.title}</span>
-                  </label>
-                )
+                  )}
+                </div>
               ))}
             </fieldset>
           </aside>
@@ -1101,7 +1126,7 @@ function PrinciplesPage({
                 onClick={() => setIsFilterOpen(true)}
                 type="button"
               >
-                Filters{hasFilters ? ` (${selectedGoals.length + selectedGuidelines.length})` : ""}
+                Filters{hasFilters ? ` (${selectedGoals.length + selectedPrinciples.length + selectedGuidelines.length})` : ""}
               </button>
               <span>
                 {visiblePrinciples.length}{" "}
