@@ -1001,6 +1001,9 @@ export default function UIContent({ onBack }: { onBack: () => void }) {
 
   return (
     <main className="min-h-screen bg-[#f7faff] text-[#09233f]">
+      <button className="page-back-button" onClick={onBack} type="button">
+        ← Back
+      </button>
       <header className="border-b border-[#d7e7f2] bg-white">
         <div className="mx-auto max-w-[1480px] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
           <nav aria-label="Breadcrumb" className="breadcrumbs">

@@ -1,0 +1,523 @@
+{
+  "version": "0.3-draft",
+  "date": "2026-10-11",
+  "basis": "Thomas Haskamp / Jan vom Brocke, 'AI Decision Matrix – Items zur Messung von Risiko und Ambiguität' (9 Oct 2026) + Thomas' chat notes; Sebastian, Weill, Haskamp & vom Brocke (2026), MIT CISR Research Briefing",
+  "frame_instruction": {
+    "en": "Think of one specific decision that AI should support or take over. Answer every statement for exactly this decision.",
+    "de": "Denken Sie an eine konkrete Entscheidung oder Aufgabe, bei der KI unterstützen oder übernehmen soll. Beantworten Sie alle Fragen für genau diese Entscheidung."
+  },
+  "scale": {
+    "type": "likert5",
+    "labels": {
+      "en": [
+        "Strongly disagree",
+        "Disagree",
+        "Neutral",
+        "Agree",
+        "Strongly agree"
+      ],
+      "de": [
+        "Trifft gar nicht zu",
+        "Trifft eher nicht zu",
+        "Teils/teils",
+        "Trifft eher zu",
+        "Trifft voll zu"
+      ]
+    },
+    "dont_know": {
+      "en": "Can't judge",
+      "de": "Kann ich nicht beurteilen",
+      "value": null
+    }
+  },
+  "scoring": {
+    "reverse": "value = 6 - answer for polarity R",
+    "aggregate": "weighted mean per dimension over answered items (1-5)",
+    "threshold": 3.0,
+    "high_if": "> 3.0",
+    "borderline": [
+      2.75,
+      3.25
+    ],
+    "borderline_rule": "show as borderline; when in doubt treat as the higher-risk quadrant",
+    "knockout": "answer >= 4 on any knockout item sets risk to high regardless of mean",
+    "min_answered_per_dimension": 6,
+    "knockout_floor": 3.5,
+    "min_answered_to_plot": 3
+  },
+  "items": [
+    {
+      "id": "A1",
+      "dimension": "ambiguity",
+      "polarity": "R",
+      "knockout": false,
+      "source": "PDF A1",
+      "text": {
+        "en": "If two experienced colleagues made this decision independently, they would usually reach the same result.",
+        "de": "Wenn zwei erfahrene Kolleginnen oder Kollegen diese Entscheidung unabhängig voneinander treffen, kommen sie meist zum selben Ergebnis."
+      },
+      "extractability": "medium",
+      "hint": "Mentions of standard outcomes, objective criteria, or conversely debates, judgment calls, case-by-case discretion.",
+      "weight": 1.2,
+      "short": "Experts would agree"
+    },
+    {
+      "id": "A2",
+      "dimension": "ambiguity",
+      "polarity": "R",
+      "knockout": false,
+      "source": "PDF A2 (+ A8 merged)",
+      "text": {
+        "en": "There are clear rules or guidelines for making this decision.",
+        "de": "Für diese Entscheidung gibt es klare Regeln oder Vorgaben, an die man sich halten kann."
+      },
+      "extractability": "high",
+      "hint": "Rules, policies, thresholds, eligibility criteria, checklists, 'if X then Y' logic.",
+      "weight": 1.5,
+      "short": "Clear rules exist"
+    },
+    {
+      "id": "A3",
+      "dimension": "ambiguity",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF A3 / chat 'ground truth'",
+      "text": {
+        "en": "Whether the decision was right only becomes clear late, or never clearly.",
+        "de": "Ob die Entscheidung gut war, lässt sich erst spät oder gar nicht eindeutig sagen."
+      },
+      "anchors": {
+        "en": [
+          "Immediately",
+          "Within days",
+          "After weeks",
+          "After months",
+          "Never clearly"
+        ],
+        "de": [
+          "Sofort",
+          "Nach Tagen",
+          "Nach Wochen",
+          "Nach Monaten",
+          "Nie eindeutig"
+        ]
+      },
+      "extractability": "medium",
+      "hint": "How/when success is measured; immediate verification vs long-term or contested outcomes.",
+      "weight": 1.0,
+      "anchor_question": {
+        "en": "When do you find out whether the decision was right?",
+        "de": "Wann zeigt sich, ob die Entscheidung richtig war?"
+      },
+      "short": "Feedback comes late"
+    },
+    {
+      "id": "A4",
+      "dimension": "ambiguity",
+      "polarity": "R",
+      "knockout": false,
+      "source": "PDF A4 / chat 'data sufficiency'",
+      "text": {
+        "en": "The information needed for this decision is usually complete and available in a familiar format.",
+        "de": "Die Informationen für diese Entscheidung liegen meist vollständig und in gewohnter Form vor."
+      },
+      "extractability": "medium",
+      "hint": "Structured system data (ERP, CRM, billing) vs scattered, incomplete, unstructured or external information.",
+      "weight": 0.8,
+      "short": "Information is complete"
+    },
+    {
+      "id": "A5",
+      "dimension": "ambiguity",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF A5",
+      "text": {
+        "en": "We often first have to clarify what the actual goal is in the specific situation.",
+        "de": "Oft muss man erst klären, was in der konkreten Situation eigentlich das Ziel ist."
+      },
+      "extractability": "medium",
+      "hint": "Goal is fixed and given vs needs to be framed, negotiated or interpreted per case.",
+      "weight": 1.0,
+      "short": "Goal needs clarifying"
+    },
+    {
+      "id": "A6",
+      "dimension": "ambiguity",
+      "polarity": "R",
+      "knockout": false,
+      "source": "PDF A6",
+      "text": {
+        "en": "This decision comes up again and again in a similar form.",
+        "de": "Diese Entscheidung fällt in ähnlicher Form immer wieder an."
+      },
+      "extractability": "high",
+      "hint": "Volumes and frequencies ('4,000 per month', 'daily') vs one-off or rare decisions.",
+      "weight": 1.0,
+      "short": "Recurs in similar form"
+    },
+    {
+      "id": "A7",
+      "dimension": "ambiguity",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF A7",
+      "text": {
+        "en": "Experience and gut feeling play a big role in this decision.",
+        "de": "Erfahrung und Bauchgefühl spielen bei dieser Entscheidung eine große Rolle."
+      },
+      "extractability": "low",
+      "hint": "Explicit references to intuition, seniority, expert judgment, 'feel for the market'.",
+      "weight": 0.8,
+      "short": "Gut feeling matters"
+    },
+    {
+      "id": "A8",
+      "dimension": "ambiguity",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF A9",
+      "text": {
+        "en": "Cases that have never occurred before come up regularly.",
+        "de": "Es tauchen regelmäßig Fälle auf, die so noch nie da waren."
+      },
+      "extractability": "medium",
+      "hint": "Novelty, exceptions, edge cases, new markets/products vs standard cases.",
+      "weight": 1.0,
+      "short": "Unprecedented cases"
+    },
+    {
+      "id": "A9",
+      "dimension": "ambiguity",
+      "polarity": "+",
+      "knockout": false,
+      "source": "Chat 'value tradeoffs' (new)",
+      "text": {
+        "en": "The decision requires balancing competing goals, e.g. cost vs. customer experience vs. reliability.",
+        "de": "Bei dieser Entscheidung müssen konkurrierende Ziele gegeneinander abgewogen werden, z. B. Kosten, Kundenerlebnis und Zuverlässigkeit."
+      },
+      "extractability": "medium",
+      "hint": "Trade-offs, balancing, prioritization between objectives or stakeholders.",
+      "weight": 1.2,
+      "short": "Competing goals"
+    },
+    {
+      "id": "A10",
+      "dimension": "ambiguity",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF A11 / chat 'stability'",
+      "text": {
+        "en": "The criteria for this decision change frequently.",
+        "de": "Die Kriterien für diese Entscheidung ändern sich häufig."
+      },
+      "extractability": "low",
+      "hint": "Changing regulations, campaigns, markets, frequently updated policies.",
+      "weight": 0.8,
+      "short": "Criteria change often"
+    },
+    {
+      "id": "R1",
+      "dimension": "risk",
+      "polarity": "R",
+      "knockout": false,
+      "source": "PDF R1 / chat 'reversibility'",
+      "text": {
+        "en": "A wrong decision can be corrected with little effort.",
+        "de": "Eine falsche Entscheidung lässt sich mit wenig Aufwand korrigieren."
+      },
+      "extractability": "medium",
+      "hint": "Drafts, internal suggestions, reviewable outputs vs executed transactions, contracts, irreversible actions.",
+      "weight": 1.5,
+      "short": "Easy to correct"
+    },
+    {
+      "id": "R2",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF R2 / chat 'blast radius'",
+      "text": {
+        "en": "This decision affects many people, e.g. customers or employees.",
+        "de": "Von dieser Entscheidung sind viele Menschen betroffen, zum Beispiel Kundinnen, Kunden oder Mitarbeitende."
+      },
+      "anchors": {
+        "en": [
+          "One person",
+          "A few people",
+          "A team or customer group",
+          "A whole segment",
+          "The whole organization or beyond"
+        ],
+        "de": [
+          "Eine Person",
+          "Wenige Personen",
+          "Ein Team oder eine Kundengruppe",
+          "Ein ganzes Segment",
+          "Die ganze Organisation oder darüber hinaus"
+        ]
+      },
+      "extractability": "high",
+      "hint": "Who and how many are affected by a single decision; scale of rollout.",
+      "weight": 1.2,
+      "anchor_question": {
+        "en": "How many people does a single decision affect?",
+        "de": "Wie viele Menschen sind von einer einzelnen Entscheidung betroffen?"
+      },
+      "short": "People affected"
+    },
+    {
+      "id": "R3",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF R3 / chat 'financial impact'",
+      "text": {
+        "en": "A lot of money is at stake in this decision.",
+        "de": "Bei dieser Entscheidung geht es um viel Geld."
+      },
+      "extractability": "medium",
+      "hint": "Amounts, budgets, pricing, contract values, investment size.",
+      "weight": 1.2,
+      "short": "Lots of money at stake"
+    },
+    {
+      "id": "R4",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF R4 / chat 'trust & reputation'",
+      "text": {
+        "en": "A mistake here could become visible externally, e.g. to customers, the press or social media.",
+        "de": "Ein Fehler hier könnte nach außen dringen, etwa zu Kundinnen und Kunden, in die Presse oder die sozialen Medien."
+      },
+      "extractability": "high",
+      "hint": "Customer-facing vs purely internal use.",
+      "weight": 1.0,
+      "short": "Visible externally"
+    },
+    {
+      "id": "R5",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF R5 (+ personal data from R8)",
+      "text": {
+        "en": "A mistake could have legal or data-protection consequences.",
+        "de": "Ein Fehler könnte rechtliche oder datenschutzrechtliche Folgen haben."
+      },
+      "extractability": "medium",
+      "hint": "Contracts, compliance, regulation, liability, personal data processing.",
+      "weight": 1.0,
+      "short": "Legal or data-protection exposure"
+    },
+    {
+      "id": "R6",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF R6 + R11 merged / chat 'error propagation'",
+      "text": {
+        "en": "A mistake could go unnoticed and repeat many times before anyone catches it.",
+        "de": "Ein Fehler könnte unbemerkt bleiben und sich vielfach wiederholen, bevor ihn jemand bemerkt."
+      },
+      "extractability": "low",
+      "hint": "Autonomous execution at volume without review, missing monitoring vs human check before each action.",
+      "weight": 1.0,
+      "short": "Errors go unnoticed"
+    },
+    {
+      "id": "R7",
+      "dimension": "risk",
+      "polarity": "R",
+      "knockout": false,
+      "source": "PDF R7",
+      "text": {
+        "en": "At worst, a mistake would cost some time.",
+        "de": "Ein Fehler würde schlimmstenfalls etwas Zeit kosten."
+      },
+      "extractability": "medium",
+      "hint": "Worst case is rework/delay only vs damage to customers, money, safety.",
+      "weight": 0.8,
+      "short": "Worst case is lost time"
+    },
+    {
+      "id": "R8",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": true,
+      "source": "PDF R8 (narrowed) / chat 'regulated domain'",
+      "text": {
+        "en": "The decision affects people's health, safety or fundamental rights (e.g. hiring, credit, medical care).",
+        "de": "Die Entscheidung berührt Gesundheit, Sicherheit oder grundlegende Rechte von Menschen (z. B. Einstellung, Kreditvergabe, medizinische Versorgung)."
+      },
+      "extractability": "high",
+      "hint": "HR/hiring, credit/lending, insurance underwriting, medical, safety-critical operations. Knockout: always confirm with user.",
+      "weight": 1.0,
+      "short": "Health, safety or rights",
+      "knockout_note": {
+        "en": "Decisions about people's health, safety or fundamental rights need a human who signs off. Depending on the use case they may also fall under high-risk rules such as the EU AI Act.",
+        "de": "Entscheidungen über Gesundheit, Sicherheit oder Grundrechte von Menschen brauchen einen Menschen, der freigibt. Je nach Einsatz fallen sie zudem unter Hochrisiko-Regeln wie den EU AI Act."
+      }
+    },
+    {
+      "id": "R9",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": false,
+      "source": "PDF R10",
+      "text": {
+        "en": "The decision ties up resources or commits us for a long time.",
+        "de": "Die Entscheidung bindet Ressourcen oder legt uns für längere Zeit fest."
+      },
+      "extractability": "medium",
+      "hint": "Investments, long-term contracts, strategic commitments, infrastructure.",
+      "weight": 0.8,
+      "short": "Long-term commitment"
+    },
+    {
+      "id": "R10",
+      "dimension": "risk",
+      "polarity": "+",
+      "knockout": true,
+      "source": "PDF R12 / chat 'non-negotiables'",
+      "text": {
+        "en": "The decision touches something on which we make no compromises at all (e.g. 'never a wrong price').",
+        "de": "Die Entscheidung berührt etwas, bei dem wir keinerlei Kompromisse eingehen (z. B. „nie ein falscher Preis“)."
+      },
+      "extractability": "low",
+      "hint": "Explicit red lines, zero-tolerance constraints. Knockout: always confirm with user.",
+      "weight": 1.0,
+      "short": "Non-negotiable",
+      "knockout_note": {
+        "en": "Turn the red line into a hard guardrail: the AI must not act on it without a human check. One New Zealand, for example, keeps a human in the loop for every pricing decision.",
+        "de": "Die rote Linie wird zur harten Leitplanke: Ohne menschliche Prüfung darf die KI hier nicht handeln. One New Zealand etwa lässt jede Preisentscheidung von einem Menschen prüfen."
+      }
+    }
+  ],
+  "llm_extraction_rules": [
+    "Fill an item only if the description gives explicit or strongly implied evidence; otherwise return null.",
+    "Return value (1-5, on the item's own wording, before reversal), confidence (0-1) and a short evidence quote.",
+    "Values with confidence < 0.6 are treated as null and asked.",
+    "Knockout items (R8, R10) are always shown to the user for confirmation, even if extracted."
+  ],
+  "weights_note": "TEST weights for the mockup, not validated. Core facets (codifiability A2, reversibility R1) weighted higher.",
+  "display_order": [
+    "A6",
+    "R4",
+    "A2",
+    "R1",
+    "A9",
+    "R2",
+    "A1",
+    "R7",
+    "A4",
+    "R5",
+    "A8",
+    "R3",
+    "A3",
+    "R9",
+    "A5",
+    "R6",
+    "A7",
+    "R8",
+    "A10",
+    "R10"
+  ],
+  "quadrants": {
+    "routine": {
+      "name": "Routine",
+      "trust": "Trust the AI",
+      "approach": "Automate and monitor",
+      "fal": [
+        "ai",
+        "ai",
+        "ai"
+      ],
+      "summary": "Well-defined, limited downside. Codify the framing upfront, let AI act, and have a process owner watch for patterns. Extend autonomy as confidence grows."
+    },
+    "consequential": {
+      "name": "Impactful",
+      "trust": "Trust the Process",
+      "approach": "Manage to ensure reliability",
+      "fal": [
+        "ai",
+        "ai",
+        "human"
+      ],
+      "summary": "Well-defined, but errors hurt. Set risk tolerance and non-negotiables, let AI act within guardrails, and route exceptions to people. A named risk owner owns the learning."
+    },
+    "exploratory": {
+      "name": "Exploratory",
+      "trust": "Trust the Guardrails",
+      "approach": "Enable experimentation",
+      "fal": [
+        "hybrid",
+        "ai",
+        "human"
+      ],
+      "summary": "Open-ended, but mistakes are cheap. Frame goals together with AI, let it execute, and keep learning with the team. Tighten governance as stakes rise."
+    },
+    "strategic": {
+      "name": "Strategic",
+      "trust": "Trust the Person",
+      "approach": "Lead with continuous senior leader oversight",
+      "fal": [
+        "hybrid",
+        "hybrid",
+        "human"
+      ],
+      "summary": "Open-ended and high-stakes. Executives own framing and learning. AI gathers data and surfaces options; people decide the trade-offs."
+    }
+  },
+  "example": {
+    "label": "AI agent changes customer tariffs in billing",
+    "answers": {
+      "A1": 4,
+      "A2": 4,
+      "A3": 2,
+      "A4": 4,
+      "A5": 2,
+      "A6": 5,
+      "A7": 2,
+      "A8": 2,
+      "A9": 2,
+      "A10": 2,
+      "R1": 2,
+      "R2": 4,
+      "R3": 3,
+      "R4": 5,
+      "R5": 4,
+      "R6": 3,
+      "R7": 2,
+      "R8": 1,
+      "R9": 2,
+      "R10": 4
+    }
+  },
+  "context": {
+    "note": "Optional base data asked before the questions (MIT version, lib/variants.js features.context). Lists are a proposal, to be confirmed by Jan. Ids are stored in D1: never change an id, only labels.",
+    "industries": [
+      { "id": "banking", "label": "Banking and financial services" },
+      { "id": "insurance", "label": "Insurance" },
+      { "id": "health", "label": "Healthcare and life sciences" },
+      { "id": "manufacturing", "label": "Manufacturing and industrials" },
+      { "id": "retail", "label": "Retail and consumer goods" },
+      { "id": "tech", "label": "Technology and software" },
+      { "id": "telecom_media", "label": "Telecommunications and media" },
+      { "id": "energy", "label": "Energy and utilities" },
+      { "id": "logistics", "label": "Transportation and logistics" },
+      { "id": "public", "label": "Public sector and government" },
+      { "id": "professional", "label": "Professional services and consulting" },
+      { "id": "education", "label": "Education and research" },
+      { "id": "other", "label": "Other" }
+    ],
+    "company_sizes": [
+      { "id": "1-49", "label": "1–49 employees" },
+      { "id": "50-249", "label": "50–249 employees" },
+      { "id": "250-999", "label": "250–999 employees" },
+      { "id": "1000-9999", "label": "1,000–9,999 employees" },
+      { "id": "10000+", "label": "10,000 or more employees" }
+    ]
+  }
+}

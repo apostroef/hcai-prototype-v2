@@ -1,10 +1,20 @@
 import { useEffect, useState } from "react"
 
 import ArrowIcon from "./arrow-icon"
+import DecisionMatrixPage from "./DecisionMatrix"
 import UIContent from "./UI-content"
 import UXContent from "./UX-content"
 
-type Page = "gateway" | "hcai" | "ui" | "ux" | "principles" | "guideline" | "library" | "dashboard"
+type Page =
+  | "gateway"
+  | "hcai"
+  | "ui"
+  | "ux"
+  | "principles"
+  | "guideline"
+  | "library"
+  | "dashboard"
+  | "decision-matrix"
 type GuidelineKey = "context" | "usability" | "feedback"
 
 type Principle = {
@@ -320,6 +330,8 @@ function Crumbs({
                 ["HCAI", "hcai"],
                 ["Design Library", "library"],
               ]
+            : page === "decision-matrix"
+              ? [["HCAI", "hcai"], ["AI Decision Matrix", "decision-matrix"]]
             : [
                 ["HCAI", "hcai"],
                 ["Design Library", "library"],
@@ -498,6 +510,19 @@ function HcaiHome({ navigate }: { navigate: (page: Page) => void }) {
       ],
       page: "library" as Page,
     },
+    {
+      number: "03",
+      label: "Decision tool",
+      title: "AI Decision Matrix",
+      description:
+        "Count AI risk and ambiguity from answer selections, then locate the decision in a practical 2×2 matrix.",
+      items: [
+        "Weighted risk and ambiguity scoring",
+        "Reverse-scored questions and knockout guardrails",
+        "A clear recommendation for human-AI collaboration",
+      ],
+      page: "decision-matrix" as Page,
+    },
   ]
   const useCases = [
     {
@@ -547,6 +572,13 @@ function HcaiHome({ navigate }: { navigate: (page: Page) => void }) {
 
   return (
     <main className="min-h-screen bg-[#f7faff] text-[#09233f]">
+      <button
+        className="page-back-button"
+        onClick={() => navigate("gateway")}
+        type="button"
+      >
+        ← Back
+      </button>
       <nav className="mx-auto flex max-w-[1480px] items-center justify-start px-5 py-6 sm:px-8 lg:px-12">
         <Crumbs navigate={navigate} page="hcai" />
       </nav>
@@ -1806,13 +1838,22 @@ function DashboardPage({
 }
 
 function App() {
-  const [page, setPage] = useState<Page>("gateway")
+  const [page, setPage] = useState<Page>(() =>
+    window.location.hash === "#ai-decision-matrix"
+      ? "decision-matrix"
+      : "gateway",
+  )
   const [copilotExpanded, setCopilotExpanded] = useState(false)
   const [activeGuideline, setActiveGuideline] =
     useState<GuidelineKey>("context")
 
   const navigate = (next: Page) => {
     setPage(next)
+    if (next === "decision-matrix") {
+      window.history.pushState({}, "", "#ai-decision-matrix")
+    } else if (window.location.hash === "#ai-decision-matrix") {
+      window.history.pushState({}, "", window.location.pathname + window.location.search)
+    }
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
@@ -1820,6 +1861,18 @@ function App() {
     setActiveGuideline(key)
     navigate("guideline")
   }
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setPage(
+        window.location.hash === "#ai-decision-matrix"
+          ? "decision-matrix"
+          : "gateway",
+      )
+    }
+    window.addEventListener("hashchange", handleHashChange)
+    return () => window.removeEventListener("hashchange", handleHashChange)
+  }, [])
 
   useEffect(() => {
     const titles: Partial<Record<Page, string>> = {
@@ -1830,6 +1883,7 @@ function App() {
       principles: "Principles of HCAI",
       library: "HCAI Design Library",
       dashboard: "Dashboard Design Pattern",
+      "decision-matrix": "AI Decision Matrix",
     }
     document.title =
       titles[page] ?? `${guidelineContent[activeGuideline].label} | HCAI`
@@ -1855,6 +1909,7 @@ function App() {
       {page === "dashboard" && (
         <DashboardPage navigate={navigate} openGuideline={openGuideline} />
       )}
+      {page === "decision-matrix" && <DecisionMatrixPage navigate={navigate} />}
       <CopilotChat
         expanded={copilotExpanded}
         onExpandedChange={setCopilotExpanded}
