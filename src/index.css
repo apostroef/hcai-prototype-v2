@@ -1502,6 +1502,14 @@ button {
     background: #082542;
 }
 
+.matrix-guidance {
+    margin: 0 0 12px;
+    color: rgb(255 255 255 / 82%);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
 .decision-matrix {
     position: relative;
     display: grid;
@@ -1551,16 +1559,6 @@ button {
     border-radius: 50%;
     background: #3fb572;
     transform: translate(-50%, -50%);
-}
-
-.matrix-empty {
-    position: absolute;
-    inset: 50% 24px auto;
-    color: rgb(255 255 255 / 74%);
-    font-size: 12px;
-    line-height: 1.5;
-    text-align: center;
-    transform: translateY(-50%);
 }
 
 .matrix-y-label {

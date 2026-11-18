@@ -222,10 +222,10 @@ export default function DecisionMatrixPage({
           <div className="research-basis">
             <span>Based on Research</span>
             <div className="research-logos" aria-label="Research partners">
-              <img alt="MIT CISR" src="/assets/mit-cisr.png" />
-              <img alt="MIT Sloan School of Management" src="/assets/mit-sloan.png" />
-              <img alt="University of Münster" src="/assets/uni-muenster.svg" />
-              <img alt="ERCIS" src="/assets/ercis.png" />
+              <img alt="MIT CISR" src={`${import.meta.env.BASE_URL}assets/mit-cisr.png`} />
+              <img alt="MIT Sloan School of Management" src={`${import.meta.env.BASE_URL}assets/mit-sloan.png`} />
+              <img alt="University of Münster" src={`${import.meta.env.BASE_URL}assets/uni-muenster.svg`} />
+              <img alt="ERCIS" src={`${import.meta.env.BASE_URL}assets/ercis.png`} />
             </div>
             <cite>
               Sebastian, I. M., Weill, P., Haskamp, T., &amp; vom Brocke, J.
@@ -338,6 +338,11 @@ export default function DecisionMatrixPage({
             </div>
 
             <div className="decision-matrix-card">
+              {!plotted && (
+                <p className="matrix-guidance">
+                  Answer at least {questionsData.scoring.min_answered_to_plot} questions per dimension to plot.
+                </p>
+              )}
               <div className="matrix-y-label">Ambiguity</div>
               <div
                 className="decision-matrix"
@@ -355,11 +360,6 @@ export default function DecisionMatrixPage({
                     <span>{questionsData.quadrants[key].approach}</span>
                   </div>
                 ))}
-                {!plotted && (
-                  <div className="matrix-empty">
-                    Answer at least {questionsData.scoring.min_answered_to_plot} questions per dimension to plot.
-                  </div>
-                )}
                 {plotted && risk !== null && ambiguity.mean !== null && (
                   <span
                     aria-label="Current decision position"
